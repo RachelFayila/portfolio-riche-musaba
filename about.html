@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos | Riche Musaba - Expert en Intelligence Artificielle</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome pour icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        .montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            border-radius: 2px;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 30px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #6366f1;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% + 10px);
+            background: rgba(99, 102, 241, 0.3);
+        }
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Styles pour le menu mobile */
+        #mobile-menu {
+            transition: all 0.3s ease;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .menu-open::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Menu de navigation -->
+    <nav class="glass-effect sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-5">
+                <!-- Logo / Nom -->
+                <a href="index.html" class="text-2xl font-bold montserrat gradient-text">
+                    RICHE MUSABA
+                </a>
+                
+                <!-- Menu desktop -->
+                <div class="hidden md:flex space-x-10">
+                    <a href="index.html" class="text-slate-300 hover:text-indigo-300 transition-colors relative group">
+                        Accueil
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-400 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="about.html" class="text-indigo-300 font-semibold relative group">
+                        À propos
+                        <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-indigo-400"></span>
+                    </a>
+                    <a href="skills.html" class="text-slate-300 hover:text-indigo-300 transition-colors relative group">
+                        Compétences
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-400 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="projects.html" class="text-slate-300 hover:text-indigo-300 transition-colors relative group">
+                        Projets IA
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-400 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="contact.html" class="text-slate-300 hover:text-indigo-300 transition-colors relative group">
+                        Contact
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-indigo-400 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                </div>
+                
+                <!-- Bouton menu mobile -->
+                <button id="mobile-menu-button" class="md:hidden text-slate-300 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Menu mobile -->
+            <div id="mobile-menu" class="md:hidden hidden flex-col space-y-5 pb-5 mt-2">
+                <a href="index.html" class="text-slate-300 hover:text-indigo-300 transition-colors py-2 border-l-4 border-transparent hover:border-indigo-500 pl-4">Accueil</a>
+                <a href="about.html" class="text-indigo-300 font-semibold py-2 border-l-4 border-indigo-500 pl-4">À propos</a>
+                <a href="skills.html" class="text-slate-300 hover:text-indigo-300 transition-colors py-2 border-l-4 border-transparent hover:border-indigo-500 pl-4">Compétences</a>
+                <a href="projects.html" class="text-slate-300 hover:text-indigo-300 transition-colors py-2 border-l-4 border-transparent hover:border-indigo-500 pl-4">Projets IA</a>
+                <a href="contact.html" class="text-slate-300 hover:text-indigo-300 transition-colors py-2 border-l-4 border-transparent hover:border-indigo-500 pl-4">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Contenu principal -->
+    <main class="flex-grow py-12">
+        <!-- En-tête de page -->
+        <section class="mb-16">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6 montserrat section-title">À propos de moi</h1>
+                    <p class="text-slate-400 max-w-3xl mx-auto text-lg">
+                        Découvrez mon parcours, ma vision et mes objectifs professionnels dans le domaine de l'intelligence artificielle.
+                    </p>
+                </div>
+                
+                <!-- Section présentation avec image -->
+                <div class="grid md:grid-cols-3 gap-12 items-center mb-20">
+                    <div class="md:col-span-2">
+                        <div class="glass-effect rounded-3xl p-10 card-hover">
+                            <h2 class="text-3xl font-bold mb-6 gradient-text">Qui suis-je ?</h2>
+                            
+                            <p class="text-slate-300 mb-6 text-lg leading-relaxed">
+                                Je m'appelle <span class="font-semibold text-indigo-300">Riche Musaba</span>, passionné par l'intelligence artificielle et son application concrète aux réalités africaines.
+                            </p>
+                            
+                            <p class="text-slate-400 mb-6 leading-relaxed">
+                                Mon parcours dans le domaine de l'IA a commencé par une fascination pour la manière dont cette technologie peut résoudre des problèmes complexes de manière innovante. Je me suis spécialisé dans l'application pratique de l'IA, en me concentrant particulièrement sur les besoins et défis spécifiques au contexte africain.
+                            </p>
+                            
+                            <p class="text-slate-400 mb-8 leading-relaxed">
+                                Mon objectif est de développer des solutions simples, utiles et accessibles, capables d'améliorer la productivité et l'impact social, particulièrement dans des environnements où les ressources peuvent être limitées mais où l'ingéniosité et l'innovation peuvent faire toute la différence.
+                            </p>
+                            
+                            <div class="flex flex-wrap gap-4 mt-8">
+                                <a href="contact.html" class="px-6 py-3 gradient-bg text-white font-semibold rounded-full hover:shadow-xl transition-all">
+                                    <i class="fas fa-comments mr-2"></i>Me contacter
+                                </a>
+                                <a href="projects.html" class="px-6 py-3 glass-effect text-indigo-300 font-semibold rounded-full border border-indigo-700/50 hover:border-indigo-500 transition-all">
+                                    <i class="fas fa-project-diagram mr-2"></i>Voir mes projets
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image de profil améliorée -->
+                    <div class="relative flex justify-center md:justify-end">
+                        <div class="relative w-72 h-72 md:w-80 md:h-80">
+                            <!-- Effet de cercle décoratif -->
+                            <div class="absolute -inset-4 gradient-bg rounded-full opacity-20 blur-xl"></div>
+                            
+                            <!-- Cadre décoratif -->
+                            <div class="absolute -inset-4 border-2 border-indigo-500/30 rounded-full"></div>
+                            
+                            <!-- Image de profil -->
+                            <div class="relative w-full h-full rounded-2xl overflow-hidden border-4 border-indigo-500/20 shadow-2xl floating">
+                                <!-- Placeholder pour l'image - Remplacez cette div par votre image -->
+                                <div class="w-full h-full bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 flex flex-col items-center justify-center p-6">
+                                    <!-- Version sans image (placeholder amélioré) -->
+                                    <div class="text-center">
+                                        <div class="text-7xl font-bold text-white mb-4 montserrat">RM</div>
+                                        <div class="text-2xl font-bold text-white mb-2">Riche Musaba</div>
+                                        <div class="text-sm text-indigo-300 mb-4">Expert en Intelligence Artificielle</div>
+                                        <div class="flex justify-center space-x-3 mt-6">
+                                            <div class="w-3 h-3 rounded-full bg-indigo-500"></div>
+                                            <div class="w-3 h-3 rounded-full bg-purple-500"></div>
+                                            <div class="w-3 h-3 rounded-full bg-cyan-500"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Badges décoratifs -->
+                            <div class="absolute -top-4 -right-4 w-16 h-16 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center shadow-lg">
+                                <i class="fas fa-brain text-white text-xl"></i>
+                            </div>
+                            <div class="absolute -bottom-6 -left-6 w-20 h-20 rounded-full bg-gradient-to-br from-cyan-600 to-blue-600 flex items-center justify-center shadow-lg">
+                                <i class="fas fa-chart-line text-white text-2xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section parcours -->
+                <div class="mb-20">
+                    <h2 class="text-3xl font-bold mb-10 montserrat section-title">Mon parcours</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="glass-effect rounded-2xl p-8">
+                            <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                                <i class="fas fa-graduation-cap text-indigo-400 mr-3"></i>
+                                Formation & Certifications
+                            </h3>
+                            
+                            <div class="space-y-6">
+                                <div class="timeline-item">
+                                    <h4 class="text-lg font-semibold text-white">Expert en Intelligence Artificielle Appliquée</h4>
+                                    <p class="text-slate-400 text-sm">Auto-formation continue - 2024 à aujourd'hui</p>
+                                    <p class="text-slate-300 mt-2">Formation intensive en IA générative, machine learning, analyse de données et automatisation.</p>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <h4 class="text-lg font-semibold text-white">Certification en Prompt Engineering</h4>
+                                    <p class="text-slate-400 text-sm">Formation en ligne - 2025</p>
+                                    <p class="text-slate-300 mt-2">Maîtrise des techniques avancées de prompt engineering pour les modèles d'IA générative.</p>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <h4 class="text-lg font-semibold text-white">Analyse de données avec Google Sheets</h4>
+                                    <p class="text-slate-400 text-sm">Certification - 2025</p>
+                                    <p class="text-slate-300 mt-2">Expertise dans l'analyse et la visualisation de données avec des outils accessibles.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-effect rounded-2xl p-8">
+                            <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                                <i class="fas fa-briefcase text-purple-400 mr-3"></i>
+                                Expérience & Projets
+                            </h3>
+                            
+                            <div class="space-y-6">
+                                <div class="timeline-item">
+                                    <h4 class="text-lg font-semibold text-white">Développement d'assistants IA</h4>
+                                    <p class="text-slate-400 text-sm">Projets personnels - 2025 à aujourd'hui</p>
+                                    <p class="text-slate-300 mt-2">Création d'assistants IA pour l'aide à la rédaction, l'analyse de données et l'automatisation de tâches.</p>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <h4 class="text-lg font-semibold text-white">Consultation en transformation numérique</h4>
+                                    <p class="text-slate-400 text-sm">Projets clients - 2024 à aujourd'hui</p>
+                                    <p class="text-slate-300 mt-2">Accompagnement d'entreprises dans l'implémentation de solutions IA adaptées à leurs besoins.</p>
+                                </div>
+                                
+                                <div class="timeline-item">
+                                    <h4 class="text-lg font-semibold text-white">Formation en outils IA accessibles</h4>
+                                    <p class="text-slate-400 text-sm">Ateliers & Workshops - 2023</p>
+                                    <p class="text-slate-300 mt-2">Animation de sessions de formation sur l'utilisation d'outils IA no-code/low-code.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section objectifs professionnels -->
+                <div class="mb-20">
+                    <h2 class="text-3xl font-bold mb-10 montserrat section-title">Objectifs professionnels</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-gradient-to-br from-indigo-900/30 to-transparent rounded-2xl p-8 border border-indigo-800/30 card-hover">
+                            <div class="text-indigo-400 mb-4 text-4xl">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-4">Approfondir mes compétences en IA appliquée</h3>
+                            <p class="text-slate-300">
+                                Me spécialiser davantage dans les domaines de l'apprentissage automatique, du traitement du langage naturel et de l'analyse prédictive pour développer des solutions plus sophistiquées et adaptées aux défis africains.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-purple-900/30 to-transparent rounded-2xl p-8 border border-purple-800/30 card-hover">
+                            <div class="text-purple-400 mb-4 text-4xl">
+                                <i class="fas fa-hands-helping"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-4">Travailler sur des projets à impact en Afrique</h3>
+                            <p class="text-slate-300">
+                                Contribuer à des initiatives qui utilisent l'IA pour résoudre des problèmes spécifiques au contexte africain, comme l'agriculture intelligente, la santé digitale ou l'éducation accessible.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-cyan-900/30 to-transparent rounded-2xl p-8 border border-cyan-800/30 card-hover">
+                            <div class="text-cyan-400 mb-4 text-4xl">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-4">Intégrer des programmes de formation et d'innovation</h3>
+                            <p class="text-slate-300">
+                                Participer à des programmes qui forment la prochaine génération de professionnels de l'IA en Afrique et favorisent l'innovation technologique sur le continent.
+                            </p>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-emerald-900/30 to-transparent rounded-2xl p-8 border border-emerald-800/30 card-hover">
+                            <div class="text-emerald-400 mb-4 text-4xl">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-4">Mettre l'IA au service du développement</h3>
+                            <p class="text-slate-300">
+                                Utiliser l'intelligence artificielle pour soutenir le développement économique, améliorer les services publics et renforcer la gouvernance en Afrique.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section vision -->
+                <div class="gradient-bg rounded-3xl p-12 relative overflow-hidden">
+                    <!-- Effets décoratifs -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-32 translate-x-32"></div>
+                    <div class="absolute bottom-0 left-0 w-96 h-96 bg-white/5 rounded-full translate-y-48 -translate-x-48"></div>
+                    
+                    <div class="relative z-10">
+                        <h2 class="text-3xl font-bold mb-8 text-white">Ma vision</h2>
+                        
+                        <div class="grid md:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <p class="text-white/90 text-lg mb-6 leading-relaxed">
+                                    Je crois que l'intelligence artificielle n'est pas seulement une technologie de pointe réservée aux grandes entreprises, mais un outil puissant qui peut être démocratisé et utilisé pour résoudre des problèmes quotidiens, particulièrement dans les contextes émergents comme l'Afrique.
+                                </p>
+                                
+                                <p class="text-white/90 text-lg leading-relaxed">
+                                    Mon approche se concentre sur la simplicité, l'utilité concrète et l'accessibilité, pour que les solutions d'IA profitent au plus grand nombre et contribuent réellement au développement du continent.
+                                </p>
+                            </div>
+                            
+                            <div class="flex justify-center">
+                                <div class="w-64 h-64 rounded-full border-4 border-white/20 flex items-center justify-center">
+                                    <div class="text-center p-6">
+                                        <div class="text-5xl font-bold text-white mb-4">
+                                            <i class="fas fa-globe-africa"></i>
+                                        </div>
+                                        <h3 class="text-xl font-bold text-white">IA pour l'Afrique</h3>
+                                        <p class="text-white/80 mt-2">Solutions adaptées aux réalités du continent</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Pied de page -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-2xl font-bold montserrat gradient-text">RICHE MUSABA</h3>
+                    <p class="text-slate-400 mt-2">AI | Data | Innovation</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="https://www.instagram.com/riches_musaba?igsh=dmNuZXpyZDJmdGtj" class="w-12 h-12 rounded-full glass-effect flex items-center justify-center text-slate-300 hover:text-indigo-300 transition-colors hover:scale-110">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/riche-musaba/?utm" class="w-12 h-12 rounded-full glass-effect flex items-center justify-center text-slate-300 hover:text-indigo-300 transition-colors hover:scale-110">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-10 pt-8 border-t border-slate-800 text-center text-slate-500">
+                <p>&copy; <span id="current-year">2025</span> Riche Musaba. Tous droits réservés.</p>
+                <p class="mt-2 text-sm">Site conçu et développé par FayilaDigitalHub</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript intégré directement dans la page -->
+    <script>
+        // Attendre que le DOM soit chargé
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Page about.html chargée - initialisation du menu mobile');
+            
+            // 1. Gestion du menu hamburger
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuButton && mobileMenu) {
+                console.log('Éléments du menu trouvés');
+                
+                // Fonction pour ouvrir/fermer le menu
+                function toggleMenu() {
+                    if (mobileMenu.classList.contains('hidden')) {
+                        // Ouvrir le menu
+                        mobileMenu.classList.remove('hidden');
+                        mobileMenu.classList.add('flex');
+                        mobileMenuButton.innerHTML = '<i class="fas fa-times text-2xl"></i>';
+                        document.body.classList.add('menu-open');
+                        console.log('Menu ouvert');
+                    } else {
+                        // Fermer le menu
+                        mobileMenu.classList.add('hidden');
+                        mobileMenu.classList.remove('flex');
+                        mobileMenuButton.innerHTML = '<i class="fas fa-bars text-2xl"></i>';
+                        document.body.classList.remove('menu-open');
+                        console.log('Menu fermé');
+                    }
+                }
+                
+                // Ajouter l'événement au bouton
+                mobileMenuButton.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    toggleMenu();
+                });
+                
+                // Fermer le menu quand on clique sur un lien
+                const menuLinks = mobileMenu.querySelectorAll('a');
+                menuLinks.forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenu.classList.remove('flex');
+                        mobileMenuButton.innerHTML = '<i class="fas fa-bars text-2xl"></i>';
+                        document.body.classList.remove('menu-open');
+                    });
+                });
+                
+                // Fermer le menu quand on clique en dehors
+                document.addEventListener('click', function(event) {
+                    if (!mobileMenu.contains(event.target) && 
+                        !mobileMenuButton.contains(event.target) && 
+                        !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenu.classList.remove('flex');
+                        mobileMenuButton.innerHTML = '<i class="fas fa-bars text-2xl"></i>';
+                        document.body.classList.remove('menu-open');
+                    }
+                });
+                
+                // Fermer le menu quand la fenêtre est redimensionnée
+                window.addEventListener('resize', function() {
+                    if (window.innerWidth >= 768 && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenu.classList.remove('flex');
+                        mobileMenuButton.innerHTML = '<i class="fas fa-bars text-2xl"></i>';
+                        document.body.classList.remove('menu-open');
+                    }
+                });
+            } else {
+                console.log('Éléments du menu non trouvés');
+            }
+            
+            // 2. Mise à jour de l'année dans le footer
+            const yearElements = document.querySelectorAll('#current-year');
+            const currentYear = new Date().getFullYear();
+            yearElements.forEach(el => {
+                el.textContent = currentYear;
+            });
+            
+            console.log('JavaScript initialisé avec succès sur about.html');
+        });
+    </script>
+</body>
+</html>
